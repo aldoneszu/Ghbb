@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSpace - منصة الدعم النفسي الذهبية</title>
+    <style>
+        /* تصميم فاخر ذهبي */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-secondary: #FFD700;
+            --gold-light: #F5E8C7;
+            --gold-dark: #B8860B;
+            --purple: #8A2BE2;
+            --purple-dark: #6A0DAD;
+            --black: #121212;
+            --dark-gray: #1E1E1E;
+            --gray: #2D2D2D;
+            --light-gray: #3A3A3A;
+            --white: #FFFFFF;
+            --red: #FF4757;
+            --green: #2ED573;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --radius: 20px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            color: var(--gold-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.1) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* رأس الصفحة الذهبي */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--gold-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-secondary), transparent);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .logo i {
+            font-size: 3rem;
+            color: var(--gold-primary);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(212, 175, 55, 0.5),
+                             0 0 20px rgba(212, 175, 55, 0.3);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(212, 175, 55, 0.8),
+                             0 0 30px rgba(212, 175, 55, 0.5),
+                             0 0 40px rgba(212, 175, 55, 0.3);
+            }
+        }
+
+        .logo h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, var(--gold-primary), var(--gold-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo::after {
+            content: '∞';
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            font-size: 1.2rem;
+            color: var(--purple);
+            opacity: 0.7;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-badge {
+            background: linear-gradient(135deg, var(--gray), var(--light-gray));
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--gold-primary);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .user-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .user-badge:hover::before {
+            left: 100%;
+        }
+
+        .user-badge.admin {
+            background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+            border-color: var(--gold-secondary);
+        }
+
+        .user-badge i {
+            color: var(--gold-secondary);
+            font-size: 1.2rem;
+        }
+
+        /* الأزرار الذهبية */
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--black);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+            background: linear-gradient(135deg, var(--gold-secondary), var(--gold-primary));
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--gray), var(--light-gray));
+            color: var(--gold-light);
+            border: 1px solid var(--gold-primary);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            border-color: var(--gold-secondary);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--red), #FF3838);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.6);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--green), #1DD1A1);
+            color: var(--black);
+            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.4);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46, 213, 115, 0.6);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+            color: var(--black);
+            font-weight: bold;
+            border: 2px solid var(--gold-dark);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        /* الكروت الذهبية */
+        .card {
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.9), rgba(45, 45, 45, 0.9));
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold-primary), var(--purple), var(--gold-primary));
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-title i {
+            color: var(--gold-primary);
+        }
+
+        /* المودال الذهبي */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.95), rgba(45, 45, 45, 0.95));
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(45deg, var(--gold-primary), var(--purple), var(--gold-primary));
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+        }
+
+        .modal-header h2 {
+            color: var(--gold-light);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .close-modal {
+            cursor: pointer;
+            font-size: 2rem;
+            color: var(--gold-light);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .close-modal:hover {
+            color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.2);
+            transform: rotate(90deg);
+        }
+
+        /* حقول الإدخال الذهبية */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .form-control::placeholder {
+            color: rgba(212, 175, 55, 0.5);
+        }
+
+        /* الصفحات */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* صفحة الترحيب الذهبية */
+        .landing-page {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-card {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            background: linear-gradient(145deg, 
+                rgba(212, 175, 55, 0.1), 
+                rgba(138, 43, 226, 0.1), 
+                rgba(212, 175, 55, 0.1));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .welcome-icon {
+            font-size: 5rem;
+            color: var(--gold-primary);
+            margin-bottom: 25px;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--gold-primary), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: var(--gold-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .disclaimer {
+            background: linear-gradient(135deg, 
+                rgba(245, 232, 199, 0.1), 
+                rgba(212, 175, 55, 0.2));
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+            text-align: right;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+
+        .disclaimer i {
+            color: var(--gold-secondary);
+            margin-left: 10px;
+            font-size: 1.5rem;
+            float: left;
+        }
+
+        .login-section {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature {
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.8), rgba(45, 45, 45, 0.8));
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold-primary);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.2);
+        }
+
+        .feature i {
+            font-size: 3.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .feature h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--gold-light);
+        }
+
+        .feature p {
+            color: rgba(245, 232, 199, 0.8);
+            line-height: 1.6;
+        }
+
+        /* صفحة الشات الذهبية */
+        .chat-page {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+            height: calc(100vh - 160px);
+        }
+
+        .rooms-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .rooms-list {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
+
+        .rooms-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .rooms-list::-webkit-scrollbar-track {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+        }
+
+        .rooms-list::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 10px;
+        }
+
+        .room-item {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.7), rgba(45, 45, 45, 0.7));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .room-item:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(138, 43, 226, 0.1));
+            border-color: var(--gold-primary);
+            transform: translateX(-5px);
+        }
+
+        .room-item.active {
+            background: linear-gradient(135deg, 
+                rgba(212, 175, 55, 0.2), 
+                rgba(138, 43, 226, 0.2));
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .room-title {
+            font-weight: 700;
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .room-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .room-status.open {
+            background: linear-gradient(135deg, var(--green), #1DD1A1);
+            color: var(--black);
+        }
+
+        .room-status.closed {
+            background: linear-gradient(135deg, var(--red), #FF3838);
+            color: white;
+        }
+
+        .room-topic {
+            color: rgba(245, 232, 199, 0.8);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .room-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: rgba(212, 175, 55, 0.7);
+            margin-top: 10px;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .chat-header {
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.8), rgba(45, 45, 45, 0.8));
+            border-radius: var(--radius) var(--radius) 0 0;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+
+        .chat-header::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+
+        .chat-messages {
+            flex: 1;
+            background: linear-gradient(145deg, rgba(18, 18, 18, 0.9), rgba(30, 30, 30, 0.9));
+            overflow-y: auto;
+            padding: 25px;
+            border-radius: 0 0 var(--radius) var(--radius);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--gold-primary), var(--gold-dark));
+            border-radius: 10px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: var(--radius);
+            max-width: 80%;
+            position: relative;
+            animation: messageAppear 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.sent {
+            background: linear-gradient(135deg, 
+                rgba(212, 175, 55, 0.2), 
+                rgba(138, 43, 226, 0.2));
+            margin-left: auto;
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .message.received {
+            background: linear-gradient(135deg, 
+                rgba(45, 45, 45, 0.8), 
+                rgba(30, 30, 30, 0.8));
+            margin-right: auto;
+            border-color: rgba(138, 43, 226, 0.3);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .message-sender {
+            font-weight: 700;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+        }
+
+        .message-time {
+            font-size: 0.9rem;
+            color: rgba(212, 175, 55, 0.7);
+        }
+
+        .message-text {
+            line-height: 1.6;
+            color: rgba(245, 232, 199, 0.9);
+            font-size: 1.05rem;
+        }
+
+        .message-actions {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: none;
+            gap: 5px;
+        }
+
+        .message:hover .message-actions {
+            display: flex;
+        }
+
+        .chat-input {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 18px 25px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            transition: var(--transition);
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* صفحة الأدمن الذهبية */
+        .admin-page {
+            padding: 20px;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.8), rgba(45, 45, 45, 0.8));
+            padding: 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold-primary);
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .stat-label {
+            color: rgba(245, 232, 199, 0.8);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 700;
+            color: rgba(245, 232, 199, 0.7);
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn.active {
+            color: var(--gold-primary);
+            border-bottom-color: var(--gold-primary);
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover::before {
+            opacity: 1;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .admin-table {
+            width: 100%;
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.8), rgba(45, 45, 45, 0.8));
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .admin-table th {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(138, 43, 226, 0.2));
+            padding: 20px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .admin-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            color: rgba(245, 232, 199, 0.9);
+        }
+
+        .admin-table tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .status-badge.active {
+            background: linear-gradient(135deg, var(--green), #1DD1A1);
+            color: var(--black);
+        }
+
+        .status-badge.banned {
+            background: linear-gradient(135deg, var(--red), #FF3838);
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* التنبيهات الذهبية */
+        .alert {
+            padding: 20px 25px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .alert::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold-primary), var(--purple), var(--gold-primary));
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, 
+                rgba(46, 213, 115, 0.1), 
+                rgba(29, 209, 161, 0.1));
+            border-color: rgba(46, 213, 115, 0.3);
+            color: var(--green);
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, 
+                rgba(255, 71, 87, 0.1), 
+                rgba(255, 56, 56, 0.1));
+            border-color: rgba(255, 71, 87, 0.3);
+            color: var(--red);
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, 
+                rgba(212, 175, 55, 0.1), 
+                rgba(184, 134, 11, 0.1));
+            border-color: rgba(212, 175, 55, 0.3);
+            color: var(--gold-secondary);
+        }
+
+        .error-message {
+            color: var(--red);
+            font-size: 1rem;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: rgba(255, 71, 87, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            display: none;
+        }
+
+        /* التحميل الذهبي */
+        .loader {
+            border: 3px solid rgba(212, 175, 55, 0.1);
+            border-top: 3px solid var(--gold-primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 30px auto;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* مؤشرات */
+        .online-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: var(--green);
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* تأثيرات النص */
+        .gradient-text {
+            background: linear-gradient(45deg, var(--gold-primary), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* التكيف مع الشاشات */
+        @media (max-width: 1024px) {
+            .chat-page {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            
+            .rooms-sidebar {
+                height: 400px;
+            }
+            
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .logo h1 {
+                font-size: 2.2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .chat-input {
+                flex-direction: column;
+            }
+            
+            .message {
+                max-width: 95%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+        }
+
+        /* تصميم فاتر */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: rgba(245, 232, 199, 0.6);
+            font-size: 0.9rem;
+            background: linear-gradient(transparent, rgba(212, 175, 55, 0.05));
+        }
+
+        /* تأثيرات إضافية */
+        .sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold-secondary);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .golden-border {
+            position: relative;
+            border: 2px solid transparent;
+            background: linear-gradient(var(--black), var(--black)) padding-box,
+                      linear-gradient(45deg, var(--gold-primary), var(--purple), var(--gold-primary)) border-box;
+            border-radius: var(--radius);
+        }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- المؤثرات البصرية -->
+    <div id="particles"></div>
+    
+    <div class="container">
+        <!-- الرأس الذهبي -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <h1>SafeSpace<span style="font-size: 1.5rem; margin-right: 10px;">®</span></h1>
+            </div>
+            <div class="user-info" id="userInfo">
+                <div class="user-badge">
+                    <i class="fas fa-user-clock"></i>
+                    <span>جاري التحميل...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- الصفحات -->
+        <main>
+            <!-- صفحة الترحيب -->
+            <div id="landingPage" class="page active">
+                <div class="landing-page">
+                    <div class="welcome-card card">
+                        <div class="welcome-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h2>مرحباً بك في SafeSpace الذهبية</h2>
+                        <p class="welcome-text">
+                            منصة الدعم النفسي الفاخرة الأولى من نوعها. هنا يمكنك مشاركة مشاعرك 
+                            والتحدث بصراحة في بيئة آمنة ومجهولة الهوية بتصميم ذهبي فاخر.
+                        </p>
+                        
+                        <div class="disclaimer">
+                            <i class="fas fa-shield-alt"></i>
+                            <p><strong>تنبيه مهم:</strong> هذه المنصة ليست خدمة علاجية طبية أو مهنية محترفة. 
+                            في حالات الطوارئ النفسية، يرجى الاتصال بالخطوط الساخنة المخصصة.</p>
+                        </div>
+                        
+                        <div class="login-section">
+                            <div class="form-group">
+                                <input type="text" id="nicknameInput" class="form-control" 
+                                       placeholder="اختر اسمك المستعار الفاخر" maxlength="20">
+                                <small style="color: rgba(212, 175, 55, 0.7); display: block; margin-top: 10px; font-size: 0.9rem;">
+                                    <i class="fas fa-gem"></i> اختر اسماً مستعاراً للدخول كضيف
+                                </small>
+                            </div>
+                            
+                            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                                <button id="guestLoginBtn" class="btn btn-primary" style="flex: 1;">
+                                    <i class="fas fa-user-secret"></i> دخول ضيف فاخر
+                                </button>
+                                <button id="autoAdminBtn" class="btn btn-gold" style="flex: 1;">
+                                    <i class="fas fa-crown"></i> دخول أدمن تلقائي
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="features">
+                        <h3 style="margin-bottom: 30px; text-align: center; font-size: 2rem;" class="gradient-text">
+                            <i class="fas fa-star"></i> مميزات المنصة الذهبية
+                        </h3>
+                        <div class="features-grid">
+                            <div class="feature">
+                                <i class="fas fa-user-shield"></i>
+                                <h4>خصوصية مطلقة</h4>
+                                <p>نظام حماية ذهبي يحفظ خصوصيتك</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-comments-dollar"></i>
+                                <h4>دردشة فاخرة</h4>
+                                <p>تجربة دردشة بتصميم ذهبي فريد</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-heart-circle-check"></i>
+                                <h4>دعم نفسي راقي</h4>
+                                <p>مجتمع داعم في بيئة نفسية راقية</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-gem"></i>
+                                <h4>تصميم مميز</h4>
+                                <p>واجهة ذهبية فاخرة بتجربة مستخدم راقية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الشات -->
+            <div id="chatPage" class="page">
+                <div class="chat-page">
+                    <!-- القائمة الجانبية -->
+                    <div class="rooms-sidebar">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-door-open"></i>
+                                    <span>الغرف الفاخرة</span>
+                                </div>
+                                <button id="refreshRoomsBtn" class="btn btn-small btn-secondary">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                            <div class="rooms-list" id="roomsList">
+                                <div class="loader"></div>
+                            </div>
+                            <button id="createRoomBtn" class="btn btn-primary" style="margin-top: 15px;">
+                                <i class="fas fa-plus-circle"></i> إنشاء غرفة فاخرة
+                            </button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-title" style="margin-bottom: 15px;">
+                                <i class="fas fa-users-crown"></i>
+                                <span>النخبة النشطة</span>
+                            </div>
+                            <div id="activeUsers">
+                                <p style="color: rgba(212, 175, 55, 0.7); text-align: center; padding: 20px;">
+                                    <i class="fas fa-spinner fa-spin"></i> جاري التحميل...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- منطقة الشات -->
+                    <div class="chat-container">
+                        <div class="card" style="height: 100%; display: flex; flex-direction: column;">
+                            <div class="chat-header">
+                                <h3 id="currentRoomTitle" style="font-size: 1.8rem;" class="gradient-text">
+                                    <i class="fas fa-hashtag"></i> اختر غرفة فاخرة
+                                </h3>
+                                <p id="currentRoomTopic" style="color: rgba(212, 175, 55, 0.8); margin-top: 10px; font-size: 1.1rem;"></p>
+                            </div>
+                            
+                            <div class="chat-messages" id="chatMessages">
+                                <div style="text-align: center; padding: 60px 20px; color: rgba(212, 175, 55, 0.7);">
+                                    <i class="fas fa-comments" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                                    <h4 style="margin-bottom: 10px; color: var(--gold-light);">مرحباً في SafeSpace الذهبية</h4>
+                                    <p>اختر غرفة من القائمة لبدء المحادثة الفاخرة</p>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-input">
+                                <input type="text" id="messageInput" 
+                                       placeholder="اكتب رسالتك الفاخرة هنا..." 
+                                       disabled>
+                                <button id="sendMessageBtn" class="btn btn-primary" disabled>
+                                    <i class="fas fa-paper-plane"></i> إرسال
+                                </button>
+                                <button id="reportBtn" class="btn btn-danger" disabled title="الإبلاغ عن مشكلة">
+                                    <i class="fas fa-flag"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الأدمن -->
+            <div id="adminPage" class="page">
+                <div class="admin-page">
+                    <div class="card golden-border">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-user-shield"></i>
+                                <span>لوحة التحكم الذهبية</span>
+                            </div>
+                            <div class="user-badge admin">
+                                <i class="fas fa-crown"></i>
+                                <span>المدير العام</span>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-stats" id="adminStats">
+                            <div class="loader"></div>
+                        </div>
+                        
+                        <div class="admin-tabs">
+                            <button class="tab-btn active" data-tab="rooms">
+                                <i class="fas fa-door-closed"></i> الغرف
+                            </button>
+                            <button class="tab-btn" data-tab="users">
+                                <i class="fas fa-users"></i> المستخدمون
+                            </button>
+                            <button class="tab-btn" data-tab="messages">
+                                <i class="fas fa-envelope"></i> الرسائل
+                            </button>
+                            <button class="tab-btn" data-tab="reports">
+                                <i class="fas fa-flag"></i> البلاغات
+                            </button>
+                        </div>
+                        
+                        <!-- تبويب الغرف -->
+                        <div id="roomsTab" class="tab-content active">
+                            <div style="margin-bottom: 25px; display: flex; gap: 15px;">
+                                <button id="addRoomBtn" class="btn btn-success">
+                                    <i class="fas fa-plus-circle"></i> إضافة غرفة ذهبية
+                                </button>
+                                <button id="refreshAdminBtn" class="btn btn-secondary">
+                                    <i class="fas fa-sync-alt"></i> تحديث
+                                </button>
+                            </div>
+                            <div class="admin-table-container">
+                                <table class="admin-table" id="adminRoomsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>اسم الغرفة</th>
+                                            <th>الموضوع</th>
+                                            <th>الحالة</th>
+                                            <th>تاريخ الإنشاء</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="5" style="text-align: center; padding: 40px;">
+                                                <div class="loader"></div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- تبويب المستخدمين -->
+                        <div id="usersTab" class="tab-content">
+                            <div class="admin-table-container">
+                                <table class="admin-table" id="adminUsersTable">
+                                    <thead>
+                                        <tr>
+                                            <th>الاسم المستعار</th>
+                                            <th>رقم المستخدم</th>
+                                            <th>الحالة</th>
+                                            <th>تاريخ التسجيل</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="5" style="text-align: center; padding: 40px;">
+                                                <div class="loader"></div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- تبويب الرسائل -->
+                        <div id="messagesTab" class="tab-content">
+                            <div class="admin-table-container">
+                                <table class="admin-table" id="adminMessagesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>المرسل</th>
+                                            <th>الرسالة</th>
+                                            <th>الغرفة</th>
+                                            <th>التاريخ</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="5" style="text-align: center; padding: 40px;">
+                                                <div class="loader"></div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- تبويب البلاغات -->
+                        <div id="reportsTab" class="tab-content">
+                            <div class="admin-table-container">
+                                <table class="admin-table" id="adminReportsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>رقم البلاغ</th>
+                                            <th>سبب البلاغ</th>
+                                            <th>المبلغ</th>
+                                            <th>المبلغ عنه</th>
+                                            <th>التاريخ</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="6" style="text-align: center; padding: 40px;">
+                                                <div class="loader"></div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>
+                <i class="fas fa-gem"></i> © 2024 SafeSpace الذهبية. جميع الحقوق محفوظة 
+                | منصة الدعم النفسي الفاخرة
+            </p>
+        </footer>
+    </div>
+
+    <!-- المودال الذهبية -->
+    
+    <!-- مودال إنشاء غرفة -->
+    <div id="createRoomModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle"></i> إنشاء غرفة ذهبية</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">اسم الغرفة الفاخر</label>
+                    <input type="text" id="roomTitle" class="form-control" 
+                           placeholder="مثال: صالون الدعم النفسي الذهبي" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">موضوع الغرفة</label>
+                    <textarea id="roomTopic" class="form-control" rows="4" 
+                              placeholder="وصف فاخر لموضوع النقاش..." maxlength="200"></textarea>
+                </div>
+                <button id="submitRoomBtn" class="btn btn-success" style="width: 100%; padding: 18px;">
+                    <i class="fas fa-check-circle"></i> إنشاء الغرفة الذهبية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال الإبلاغ -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-flag"></i> الإبلاغ عن مشكلة</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">نوع المشكلة</label>
+                    <select id="reportReason" class="form-control">
+                        <option value="inappropriate_content">محتوى غير لائق</option>
+                        <option value="harassment">مضايقة أو تنمر</option>
+                        <option value="spam">رسائل مزعجة</option>
+                        <option value="other">سبب آخر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">تفاصيل الإبلاغ</label>
+                    <textarea id="reportDetails" class="form-control" rows="5" 
+                              placeholder="يرجى وصف المشكلة بالتفصيل..."></textarea>
+                </div>
+                <button id="submitReportBtn" class="btn btn-danger" style="width: 100%; padding: 18px;">
+                    <i class="fas fa-paper-plane"></i> إرسال البلاغ الذهبي
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Config -->
+    <script>
+        // 🔥 بيانات Firebase الخاصة بك
+        const firebaseConfig = {
+            apiKey: "AIzaSyDtyoR3uh3Cb9jPy2nAvw2_4Ine6KVeeaw",
+            authDomain: "adminscriptstarko.firebaseapp.com",
+            databaseURL: "https://adminscriptstarko-default-rtdb.firebaseio.com",
+            projectId: "adminscriptstarko",
+            storageBucket: "adminscriptstarko.appspot.com",
+            messagingSenderId: "310036534754",
+            appId: "1:310036534754:android:ba27e270c322f0164e15bb"
+        };
+
+        // 👑 بيانات الأدمن الخاصة بك
+        const ADMIN_EMAIL = "Mahmoud@gamal.com";
+        const ADMIN_PASSWORD = "Mahmoud12345@@";
+        
+        // متغير لتخزين UID الأدمن
+        let ADMIN_UID = "";
+    </script>
+
+    <!-- JavaScript التطبيق -->
+    <script>
+        // تهيئة Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const database = firebase.database();
+
+        // حالة التطبيق
+        let currentUser = null;
+        let currentRoom = null;
+        let isAdmin = false;
+
+        // عناصر DOM
+        const elements = {
+            pages: {
+                landingPage: document.getElementById('landingPage'),
+                chatPage: document.getElementById('chatPage'),
+                adminPage: document.getElementById('adminPage')
+            },
+            userInfo: document.getElementById('userInfo'),
+            
+            // صفحة الترحيب
+            nicknameInput: document.getElementById('nicknameInput'),
+            guestLoginBtn: document.getElementById('guestLoginBtn'),
+            autoAdminBtn: document.getElementById('autoAdminBtn'),
+            
+            // صفحة الشات
+            roomsList: document.getElementById('roomsList'),
+            refreshRoomsBtn: document.getElementById('refreshRoomsBtn'),
+            createRoomBtn: document.getElementById('createRoomBtn'),
+            chatMessages: document.getElementById('chatMessages'),
+            messageInput: document.getElementById('messageInput'),
+            sendMessageBtn: document.getElementById('sendMessageBtn'),
+            reportBtn: document.getElementById('reportBtn'),
+            currentRoomTitle: document.getElementById('currentRoomTitle'),
+            currentRoomTopic: document.getElementById('currentRoomTopic'),
+            activeUsers: document.getElementById('activeUsers'),
+            
+            // صفحة الأدمن
+            adminStats: document.getElementById('adminStats'),
+            adminRoomsTable: document.getElementById('adminRoomsTable'),
+            adminUsersTable: document.getElementById('adminUsersTable'),
+            adminMessagesTable: document.getElementById('adminMessagesTable'),
+            adminReportsTable: document.getElementById('adminReportsTable'),
+            addRoomBtn: document.getElementById('addRoomBtn'),
+            refreshAdminBtn: document.getElementById('refreshAdminBtn'),
+            
+            // المودالات
+            createRoomModal: document.getElementById('createRoomModal'),
+            reportModal: document.getElementById('reportModal'),
+            
+            // حقول المودالات
+            roomTitle: document.getElementById('roomTitle'),
+            roomTopic: document.getElementById('roomTopic'),
+            reportReason: document.getElementById('reportReason'),
+            reportDetails: document.getElementById('reportDetails'),
+            
+            // أزرار المودالات
+            submitRoomBtn: document.getElementById('submitRoomBtn'),
+            submitReportBtn: document.getElementById('submitReportBtn')
+        };
+
+        // تأثيرات بصرية
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+            
+            const size = Math.random() * 5 + 3;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            
+            const animation = sparkle.animate([
+                { opacity: 0, transform: 'scale(0)' },
+                { opacity: 1, transform: 'scale(1)' },
+                { opacity: 0, transform: 'scale(0)' }
+            ], {
+                duration: 1000,
+                easing: 'ease-out'
+            });
+            
+            animation.onfinish = () => sparkle.remove();
+        }
+
+        // إضافة تأثيرات النقر
+        document.addEventListener('click', (e) => {
+            if (Math.random() > 0.7) {
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initApp();
+            setupEventListeners();
+            setupParticles();
+        });
+
+        async function initApp() {
+            // أولاً: إنشاء حساب الأدمن تلقائياً إذا لم يكن موجوداً
+            try {
+                // محاولة تسجيل الدخول بالأدمن
+                const adminCredential = await auth.signInWithEmailAndPassword(ADMIN_EMAIL, ADMIN_PASSWORD);
+                ADMIN_UID = adminCredential.user.uid;
+                console.log('✅ تم تسجيل الدخول كأدمن بنجاح:', ADMIN_UID);
+                
+                // تحديث حالة التطبيق
+                currentUser = adminCredential.user;
+                isAdmin = true;
+                updateUserInfo();
+                showPage('adminPage');
+                loadAdminData();
+                
+            } catch (error) {
+                console.log('⚠️ حساب الأدمن غير موجود، جاري إنشاؤه...');
+                
+                // إنشاء حساب الأدمن
+                try {
+                    const adminCredential = await auth.createUserWithEmailAndPassword(ADMIN_EMAIL, ADMIN_PASSWORD);
+                    ADMIN_UID = adminCredential.user.uid;
+                    console.log('✅ تم إنشاء حساب الأدمن بنجاح:', ADMIN_UID);
+                    
+                    // حفظ بيانات الأدمن في قاعدة البيانات
+                    await database.ref('users/' + ADMIN_UID).set({
+                        nickname: 'المدير العام',
+                        isBanned: false,
+                        isAdmin: true,
+                        createdAt: Date.now()
+                    });
+                    
+                    currentUser = adminCredential.user;
+                    isAdmin = true;
+                    updateUserInfo();
+                    showPage('adminPage');
+                    loadAdminData();
+                    
+                } catch (creationError) {
+                    console.error('❌ خطأ في إنشاء حساب الأدمن:', creationError);
+                    // إذا فشل إنشاء الأدمن، عرض صفحة الترحيب
+                    showPage('landingPage');
+                }
+            }
+            
+            // مراقبة حالة المصادقة للتغييرات
+            auth.onAuthStateChanged(async (user) => {
+                if (user) {
+                    currentUser = user;
+                    isAdmin = user.uid === ADMIN_UID;
+                    
+                    updateUserInfo();
+                    
+                    // التحقق من حالة الحظر
+                    const userRef = database.ref('users/' + user.uid);
+                    const snapshot = await userRef.once('value');
+                    const userData = snapshot.val();
+                    
+                    if (userData && userData.isBanned) {
+                        showAlert('لقد تم حظر حسابك من المنصة.', 'danger');
+                        auth.signOut();
+                        return;
+                    }
+                    
+                    if (!userData && user.isAnonymous) {
+                        const nickname = localStorage.getItem('safeSpace_nickname') || 'ضيف_' + Math.floor(Math.random() * 1000);
+                        await userRef.set({
+                            nickname: nickname,
+                            isBanned: false,
+                            createdAt: Date.now()
+                        });
+                    }
+                    
+                    if (isAdmin) {
+                        showPage('adminPage');
+                        loadAdminData();
+                    } else if (user.isAnonymous) {
+                        showPage('chatPage');
+                        loadRooms();
+                        loadActiveUsers();
+                    }
+                    
+                } else {
+                    currentUser = null;
+                    isAdmin = false;
+                    showPage('landingPage');
+                    updateUserInfo();
+                }
+            });
+        }
+
+        function setupEventListeners() {
+            // أزرار الدخول
+            elements.guestLoginBtn.addEventListener('click', guestLogin);
+            elements.autoAdminBtn.addEventListener('click', autoAdminLogin);
+            
+            // الشات
+            elements.refreshRoomsBtn.addEventListener('click', loadRooms);
+            elements.createRoomBtn.addEventListener('click', () => showModal('createRoomModal'));
+            elements.submitRoomBtn.addEventListener('click', createRoom);
+            
+            // الرسائل
+            elements.sendMessageBtn.addEventListener('click', sendMessage);
+            elements.messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // الإبلاغ
+            elements.reportBtn.addEventListener('click', () => showModal('reportModal'));
+            elements.submitReportBtn.addEventListener('click', submitReport);
+            
+            // إغلاق المودالات
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.modal').classList.remove('active');
+                });
+            });
+            
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+            });
+            
+            // تبويبات الأدمن
+            document.querySelectorAll('.tab-btn').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    const tabId = this.dataset.tab + 'Tab';
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // تحديث البيانات في لوحة الأدمن
+            elements.refreshAdminBtn?.addEventListener('click', loadAdminData);
+        }
+
+        async function guestLogin() {
+            const nickname = elements.nicknameInput.value.trim();
+            if (!nickname) {
+                showAlert('يرجى اختيار اسم مستعار فاخر', 'warning');
+                return;
+            }
+            
+            localStorage.setItem('safeSpace_nickname', nickname);
+            
+            try {
+                await auth.signInAnonymously();
+                showAlert('مرحباً بك في SafeSpace الذهبية!', 'success');
+            } catch (error) {
+                showAlert('حدث خطأ: ' + error.message, 'danger');
+            }
+        }
+
+        async function autoAdminLogin() {
+            try {
+                await auth.signInWithEmailAndPassword(ADMIN_EMAIL, ADMIN_PASSWORD);
+                showAlert('مرحباً بك أيها المدير العام!', 'success');
+            } catch (error) {
+                showAlert('حدث خطأ: ' + error.message, 'danger');
+            }
+        }
+
+        function logout() {
+            auth.signOut();
+            showAlert('تم تسجيل الخروج بنجاح', 'success');
+        }
+
+        // وظائف الغرف
+        async function loadRooms() {
+            elements.roomsList.innerHTML = '<div class="loader"></div>';
+            
+            try {
+                const roomsRef = database.ref('rooms');
+                roomsRef.on('value', (snapshot) => {
+                    const rooms = snapshot.val() || {};
+                    renderRooms(rooms);
+                });
+            } catch (error) {
+                showAlert('خطأ في تحميل الغرف', 'danger');
+            }
+        }
+
+        function renderRooms(rooms) {
+            if (Object.keys(rooms).length === 0) {
+                elements.roomsList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: rgba(212, 175, 55, 0.7);">
+                        <i class="fas fa-door-closed" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <h4>لا توجد غرف فاخرة بعد</h4>
+                        <p>كن أول من ينشئ غرفة!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let roomsHTML = '';
+            
+            Object.entries(rooms).forEach(([roomId, room]) => {
+                const isActive = currentRoom === roomId;
+                const isOpen = room.isOpen !== false;
+                const date = new Date(room.createdAt).toLocaleDateString('ar-SA');
+                
+                roomsHTML += `
+                    <div class="room-item ${isActive ? 'active' : ''}" data-room="${roomId}">
+                        <div class="room-header">
+                            <div class="room-title">${room.title || 'غرفة جديدة'}</div>
+                            <div class="room-status ${isOpen ? 'open' : 'closed'}">
+                                ${isOpen ? 'مفتوحة' : 'مغلقة'}
+                            </div>
+                        </div>
+                        <div class="room-topic">${room.topic || 'بدون وصف'}</div>
+                        <div class="room-info">
+                            <span><i class="far fa-calendar"></i> ${date}</span>
+                            ${isAdmin ? `
+                            <button class="btn btn-small btn-secondary" onclick="manageRoom('${roomId}', event)">
+                                <i class="fas fa-cog"></i>
+                            </button>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            elements.roomsList.innerHTML = roomsHTML;
+            
+            document.querySelectorAll('.room-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    if (!e.target.closest('button')) {
+                        const roomId = this.dataset.room;
+                        joinRoom(roomId);
+                    }
+                });
+            });
+        }
+
+        async function joinRoom(roomId) {
+            currentRoom = roomId;
+            
+            document.querySelectorAll('.room-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.room === roomId) item.classList.add('active');
+            });
+            
+            const roomRef = database.ref('rooms/' + roomId);
+            const snapshot = await roomRef.once('value');
+            const room = snapshot.val();
+            
+            if (room) {
+                elements.currentRoomTitle.innerHTML = `<i class="fas fa-hashtag"></i> ${room.title}`;
+                elements.currentRoomTopic.textContent = room.topic;
+                
+                const isOpen = room.isOpen !== false;
+                elements.messageInput.disabled = !isOpen;
+                elements.sendMessageBtn.disabled = !isOpen;
+                elements.reportBtn.disabled = !isOpen;
+                
+                elements.messageInput.placeholder = isOpen ? 
+                    'اكتب رسالتك الفاخرة هنا...' : 
+                    'هذه الغرفة مغلقة حالياً';
+            }
+            
+            loadMessages(roomId);
+        }
+
+        async function loadMessages(roomId) {
+            elements.chatMessages.innerHTML = '<div class="loader"></div>';
+            
+            const messagesRef = database.ref('messages/' + roomId);
+            messagesRef.orderByChild('timestamp').limitToLast(100).on('value', (snapshot) => {
+                const messages = snapshot.val() || {};
+                renderMessages(messages);
+            });
+        }
+
+        function renderMessages(messages) {
+            if (Object.keys(messages).length === 0) {
+                elements.chatMessages.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; color: rgba(212, 175, 55, 0.7);">
+                        <i class="fas fa-comment-slash" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                        <h4 style="color: var(--gold-light); margin-bottom: 10px;">لا توجد رسائل بعد</h4>
+                        <p>كن أول من يرسل رسالة في هذه الغرفة الفاخرة!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let messagesHTML = '';
+            
+            Object.entries(messages).forEach(([messageId, message]) => {
+                const isSent = message.senderUid === currentUser.uid;
+                const time = new Date(message.timestamp);
+                const timeString = time.toLocaleTimeString('ar-SA', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                
+                messagesHTML += `
+                    <div class="message ${isSent ? 'sent' : 'received'}">
+                        <div class="message-header">
+                            <div class="message-sender">
+                                ${message.senderNickname || 'ضيف'} 
+                                ${message.senderUid === ADMIN_UID ? '<i class="fas fa-crown" style="color: var(--gold-primary); margin-right: 5px;"></i>' : ''}
+                            </div>
+                            <div class="message-time">${timeString}</div>
+                        </div>
+                        <div class="message-text">${message.text}</div>
+                        <div class="message-actions">
+                            ${!isSent ? `
+                            <button class="btn btn-small btn-danger" onclick="reportMessage('${messageId}')">
+                                <i class="fas fa-flag"></i>
+                            </button>` : ''}
+                            ${(isAdmin || isSent) ? `
+                            <button class="btn btn-small btn-danger" onclick="deleteMessage('${messageId}')">
+                                <i class="fas fa-trash"></i>
+                            </button>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            elements.chatMessages.innerHTML = messagesHTML;
+            elements.chatMessages.scrollTop = elements.chatMessages.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const text = elements.messageInput.value.trim();
+            if (!text || !currentRoom || !currentUser) return;
+            
+            if (text.length > 500) {
+                showAlert('الرسالة طويلة جداً (500 حرف كحد أقصى)', 'warning');
+                return;
+            }
+            
+            try {
+                const userRef = database.ref('users/' + currentUser.uid);
+                const userSnapshot = await userRef.once('value');
+                const userData = userSnapshot.val();
+                
+                if (userData?.isBanned) {
+                    showAlert('حسابك محظور من إرسال الرسائل', 'danger');
+                    return;
+                }
+                
+                const roomRef = database.ref('rooms/' + currentRoom);
+                const roomSnapshot = await roomRef.once('value');
+                const roomData = roomSnapshot.val();
+                
+                if (roomData && roomData.isOpen === false) {
+                    showAlert('الغرفة مغلقة حالياً', 'warning');
+                    return;
+                }
+                
+                const messagesRef = database.ref('messages/' + currentRoom);
+                const newMessageRef = messagesRef.push();
+                
+                await newMessageRef.set({
+                    senderUid: currentUser.uid,
+                    senderNickname: userData?.nickname || 'ضيف',
+                    text: text,
+                    timestamp: Date.now()
+                });
+                
+                elements.messageInput.value = '';
+                
+            } catch (error) {
+                showAlert('خطأ في إرسال الرسالة: ' + error.message, 'danger');
+            }
+        }
+
+        async function createRoom() {
+            const title = elements.roomTitle.value.trim();
+            const topic = elements.roomTopic.value.trim();
+            
+            if (!title) {
+                showAlert('يرجى إدخال اسم للغرفة', 'warning');
+                return;
+            }
+            
+            try {
+                const roomsRef = database.ref('rooms');
+                const newRoomRef = roomsRef.push();
+                
+                await newRoomRef.set({
+                    title: title,
+                    topic: topic,
+                    isOpen: true,
+                    createdAt: Date.now(),
+                    createdBy: currentUser.uid
+                });
+                
+                hideModal('createRoomModal');
+                showAlert('تم إنشاء الغرفة الذهبية بنجاح!', 'success');
+                
+                elements.roomTitle.value = '';
+                elements.roomTopic.value = '';
+                
+            } catch (error) {
+                showAlert('خطأ في إنشاء الغرفة: ' + error.message, 'danger');
+            }
+        }
+
+        async function loadActiveUsers() {
+            try {
+                const usersRef = database.ref('users');
+                usersRef.limitToLast(20).on('value', (snapshot) => {
+                    const users = snapshot.val() || {};
+                    renderActiveUsers(users);
+                });
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        function renderActiveUsers(users) {
+            let usersHTML = '';
+            let activeCount = 0;
+            
+            Object.entries(users).forEach(([uid, user]) => {
+                if (!user.isBanned) {
+                    activeCount++;
+                    usersHTML += `
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; 
+                                    border-bottom: 1px solid rgba(212, 175, 55, 0.2);">
+                            <i class="fas fa-user-circle" style="color: ${uid === ADMIN_UID ? 'var(--gold-primary)' : 'var(--purple)'}; 
+                                                                  font-size: 1.3rem;"></i>
+                            <span style="flex: 1;">${user.nickname || 'ضيف'}</span>
+                            ${uid === ADMIN_UID ? '<i class="fas fa-crown" style="color: var(--gold-primary);"></i>' : ''}
+                        </div>
+                    `;
+                }
+            });
+            
+            if (activeCount === 0) {
+                usersHTML = `
+                    <div style="text-align: center; padding: 30px; color: rgba(212, 175, 55, 0.7);">
+                        <i class="fas fa-users-slash" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p>لا يوجد مستخدمون نشطون</p>
+                    </div>
+                `;
+            }
+            
+            elements.activeUsers.innerHTML = usersHTML;
+        }
+
+        // وظائف الأدمن
+        async function loadAdminData() {
+            await Promise.all([
+                loadAdminStats(),
+                loadAdminRooms(),
+                loadAdminUsers(),
+                loadAdminReports()
+            ]);
+        }
+
+        async function loadAdminStats() {
+            try {
+                const [usersSnapshot, roomsSnapshot, reportsSnapshot] = await Promise.all([
+                    database.ref('users').once('value'),
+                    database.ref('rooms').once('value'),
+                    database.ref('reports').once('value')
+                ]);
+                
+                const users = usersSnapshot.val() || {};
+                const rooms = roomsSnapshot.val() || {};
+                const reports = reportsSnapshot.val() || {};
+                
+                const totalUsers = Object.keys(users).length;
+                const bannedUsers = Object.values(users).filter(u => u.isBanned).length;
+                const totalRooms = Object.keys(rooms).length;
+                const openRooms = Object.values(rooms).filter(r => r.isOpen !== false).length;
+                const pendingReports = Object.values(reports).filter(r => !r.status || r.status === 'pending').length;
+                
+                elements.adminStats.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-number">${totalUsers}</div>
+                        <div class="stat-label">المستخدمون</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${bannedUsers}</div>
+                        <div class="stat-label">المحظورون</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${totalRooms}</div>
+                        <div class="stat-label">الغرف</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${openRooms}</div>
+                        <div class="stat-label">المفتوحة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${pendingReports}</div>
+                        <div class="stat-label">البلاغات</div>
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadAdminRooms() {
+            try {
+                const roomsRef = database.ref('rooms');
+                roomsRef.on('value', (snapshot) => {
+                    const rooms = snapshot.val() || {};
+                    renderAdminRooms(rooms);
+                });
+            } catch (error) {
+                console.error('Error loading admin rooms:', error);
+            }
+        }
+
+        function renderAdminRooms(rooms) {
+            let tableHTML = '';
+            
+            if (Object.keys(rooms).length === 0) {
+                tableHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px;">
+                            <div style="color: rgba(212, 175, 55, 0.7);">
+                                <i class="fas fa-door-closed" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                <p>لا توجد غرف</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                Object.entries(rooms).forEach(([roomId, room]) => {
+                    const date = new Date(room.createdAt);
+                    const dateString = date.toLocaleDateString('ar-SA');
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>${room.title || 'بدون عنوان'}</td>
+                            <td>${room.topic || 'بدون وصف'}</td>
+                            <td>
+                                <span class="status-badge ${room.isOpen !== false ? 'active' : 'banned'}">
+                                    ${room.isOpen !== false ? 'مفتوحة' : 'مغلقة'}
+                                </span>
+                            </td>
+                            <td>${dateString}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-small ${room.isOpen !== false ? 'btn-danger' : 'btn-success'}" 
+                                            onclick="toggleRoomStatus('${roomId}', ${room.isOpen !== false})">
+                                        ${room.isOpen !== false ? 'إغلاق' : 'فتح'}
+                                    </button>
+                                    <button class="btn btn-small btn-danger" onclick="deleteRoom('${roomId}')">
+                                        حذف
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+            
+            elements.adminRoomsTable.querySelector('tbody').innerHTML = tableHTML;
+        }
+
+        async function loadAdminUsers() {
+            try {
+                const usersRef = database.ref('users');
+                usersRef.on('value', (snapshot) => {
+                    const users = snapshot.val() || {};
+                    renderAdminUsers(users);
+                });
+            } catch (error) {
+                console.error('Error loading admin users:', error);
+            }
+        }
+
+        function renderAdminUsers(users) {
+            let tableHTML = '';
+            
+            if (Object.keys(users).length === 0) {
+                tableHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px;">
+                            <div style="color: rgba(212, 175, 55, 0.7);">
+                                <i class="fas fa-users-slash" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                <p>لا يوجد مستخدمون</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                Object.entries(users).forEach(([uid, user]) => {
+                    const date = new Date(user.createdAt || Date.now());
+                    const dateString = date.toLocaleDateString('ar-SA');
+                    const uidShort = uid.substring(0, 8) + '...';
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>
+                                ${user.nickname || 'ضيف'}
+                                ${uid === ADMIN_UID ? ' <i class="fas fa-crown" style="color: var(--gold-primary);"></i>' : ''}
+                            </td>
+                            <td><small style="color: var(--text-light);">${uidShort}</small></td>
+                            <td>
+                                <span class="status-badge ${user.isBanned ? 'banned' : 'active'}">
+                                    ${user.isBanned ? 'محظور' : 'نشط'}
+                                </span>
+                            </td>
+                            <td>${dateString}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-small ${user.isBanned ? 'btn-success' : 'btn-danger'}" 
+                                            onclick="toggleUserBan('${uid}', ${user.isBanned})">
+                                        ${user.isBanned ? 'فك الحظر' : 'حظر'}
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+            
+            elements.adminUsersTable.querySelector('tbody').innerHTML = tableHTML;
+        }
+
+        async function loadAdminReports() {
+            try {
+                const reportsRef = database.ref('reports');
+                reportsRef.on('value', (snapshot) => {
+                    const reports = snapshot.val() || {};
+                    renderAdminReports(reports);
+                });
+            } catch (error) {
+                console.error('Error loading admin reports:', error);
+            }
+        }
+
+        function renderAdminReports(reports) {
+            let tableHTML = '';
+            
+            if (Object.keys(reports).length === 0) {
+                tableHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px;">
+                            <div style="color: rgba(212, 175, 55, 0.7);">
+                                <i class="fas fa-flag" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                <p>لا توجد بلاغات</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                Object.entries(reports).forEach(([reportId, report]) => {
+                    const date = new Date(report.timestamp);
+                    const dateString = date.toLocaleDateString('ar-SA');
+                    const reasonText = {
+                        'inappropriate_content': 'محتوى غير لائق',
+                        'harassment': 'مضايقة',
+                        'spam': 'رسائل مزعجة',
+                        'other': 'أخرى'
+                    }[report.reason] || report.reason;
+                    
+                    tableHTML += `
+                        <tr>
+                            <td><small>${reportId.substring(0, 8)}...</small></td>
+                            <td>${reasonText}</td>
+                            <td><small>${report.reporterUid?.substring(0, 8) || 'مجهول'}...</small></td>
+                            <td><small>${report.reportedUid?.substring(0, 8) || 'غير محدد'}...</small></td>
+                            <td>${dateString}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-small btn-success" onclick="resolveReport('${reportId}')">
+                                        معالجة
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+            
+            elements.adminReportsTable.querySelector('tbody').innerHTML = tableHTML;
+        }
+
+        // وظائف الأدمن - الإجراءات
+        async function toggleRoomStatus(roomId, isOpen) {
+            try {
+                await database.ref('rooms/' + roomId + '/isOpen').set(!isOpen);
+                showAlert(`تم ${isOpen ? 'إغلاق' : 'فتح'} الغرفة`, 'success');
+            } catch (error) {
+                showAlert('خطأ في تغيير حالة الغرفة', 'danger');
+            }
+        }
+
+        async function deleteRoom(roomId) {
+            if (confirm('هل تريد حذف هذه الغرفة وجميع رسائلها؟')) {
+                try {
+                    await database.ref('rooms/' + roomId).remove();
+                    await database.ref('messages/' + roomId).remove();
+                    showAlert('تم حذف الغرفة', 'success');
+                } catch (error) {
+                    showAlert('خطأ في حذف الغرفة', 'danger');
+                }
+            }
+        }
+
+        async function toggleUserBan(userId, isBanned) {
+            try {
+                await database.ref('users/' + userId + '/isBanned').set(!isBanned);
+                showAlert(`تم ${isBanned ? 'فك حظر' : 'حظر'} المستخدم`, 'success');
+                
+                if (userId === currentUser.uid && !isBanned) {
+                    auth.signOut();
+                }
+            } catch (error) {
+                showAlert('خطأ في تغيير حالة المستخدم', 'danger');
+            }
+        }
+
+        async function deleteMessage(messageId) {
+            if (!currentRoom) return;
+            
+            if (confirm('هل تريد حذف هذه الرسالة؟')) {
+                try {
+                    await database.ref('messages/' + currentRoom + '/' + messageId).remove();
+                    showAlert('تم حذف الرسالة', 'success');
+                } catch (error) {
+                    showAlert('خطأ في حذف الرسالة', 'danger');
+                }
+            }
+        }
+
+        async function resolveReport(reportId) {
+            try {
+                await database.ref('reports/' + reportId + '/status').set('resolved');
+                showAlert('تم معالجة البلاغ', 'success');
+            } catch (error) {
+                showAlert('خطأ في معالجة البلاغ', 'danger');
+            }
+        }
+
+        async function submitReport() {
+            const reason = elements.reportReason.value;
+            const details = elements.reportDetails.value.trim();
+            
+            if (!details) {
+                showAlert('يرجى إدخال تفاصيل الإبلاغ', 'warning');
+                return;
+            }
+            
+            try {
+                const reportsRef = database.ref('reports');
+                const newReportRef = reportsRef.push();
+                
+                await newReportRef.set({
+                    reporterUid: currentUser.uid,
+                    reportedUid: null,
+                    roomId: currentRoom,
+                    messageId: null,
+                    reason: reason,
+                    details: details,
+                    timestamp: Date.now(),
+                    status: 'pending'
+                });
+                
+                hideModal('reportModal');
+                showAlert('تم إرسال البلاغ', 'success');
+                elements.reportDetails.value = '';
+                
+            } catch (error) {
+                showAlert('خطأ في إرسال البلاغ', 'danger');
+            }
+        }
+
+        // وظائف مساعدة
+        function showPage(pageId) {
+            Object.values(elements.pages).forEach(page => page.classList.remove('active'));
+            elements.pages[pageId].classList.add('active');
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function showAlert(message, type) {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'danger' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.querySelector('.container').insertBefore(alert, document.querySelector('main'));
+            
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        function updateUserInfo() {
+            if (currentUser) {
+                const displayName = isAdmin ? 'المدير العام' : 
+                                 currentUser.isAnonymous ? 'ضيف' : 'مستخدم';
+                
+                elements.userInfo.innerHTML = `
+                    <div class="user-badge ${isAdmin ? 'admin' : ''}">
+                        <i class="fas ${isAdmin ? 'fa-crown' : 'fa-user'}"></i>
+                        <span>${displayName}</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> خروج
+                    </button>
+                `;
+            } else {
+                elements.userInfo.innerHTML = `
+                    <div class="user-badge">
+                        <i class="fas fa-user-clock"></i>
+                        <span>زائر</span>
+                    </div>
+                `;
+            }
+        }
+
+        // تأثيرات الجسيمات
+        function setupParticles() {
+            const particles = document.getElementById('particles');
+            if (!particles) return;
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: fixed;
+                    width: ${Math.random() * 3 + 1}px;
+                    height: ${Math.random() * 3 + 1}px;
+                    background: rgba(212, 175, 55, ${Math.random() * 0.3 + 0.1});
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 0;
+                `;
+                
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                
+                particles.appendChild(particle);
+                
+                // حركة عشوائية
+                animateParticle(particle);
+            }
+        }
+
+        function animateParticle(particle) {
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const duration = Math.random() * 20000 + 10000;
+            
+            particle.animate([
+                { transform: `translate(0, 0)` },
+                { transform: `translate(${x}vw, ${y}vh)` }
+            ], {
+                duration: duration,
+                direction: 'alternate',
+                iterations: Infinity
+            });
+        }
+
+        // تصدير الوظائف للنقر
+        window.logout = logout;
+        window.manageRoom = function(roomId, e) {
+            e.stopPropagation();
+            showAlert('ميزة إدارة الغرفة متوفرة في لوحة الأدمن', 'info');
+        };
+        window.reportMessage = function(messageId) {
+            showModal('reportModal');
+        };
+        window.deleteMessage = deleteMessage;
+        window.toggleRoomStatus = toggleRoomStatus;
+        window.deleteRoom = deleteRoom;
+        window.toggleUserBan = toggleUserBan;
+        window.resolveReport = resolveReport;
+    </script>
+</body>
+</html>
